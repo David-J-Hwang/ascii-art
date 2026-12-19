@@ -1,5 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="7" fill="#00786f"/>
-  <path d="M6 12V6l6 5h8l6-5v6q5 14-10 14T6 12Z" fill="#fafaf9"/>
-  <path d="M11 16v3m10-3v3m-7 2 2-1 2 1" stroke="#00786f" stroke-width="2" fill="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 32" shape-rendering="crispEdges">
+  <!-- Tabby -->
+  <path fill="#241f1c" d="M3 1h6v2h3v2h3v1h8V5h3V3h3V1h6v13h2v4h1v7h-3v3h-4v2h-5v1H12v-1H7v-2H3v-3H0v-7h1v-4h2z"/>
+  <path fill="#ffa653" d="M5 3h3v2h3v2h3v1h10V7h3V5h3V3h3v12h2v4h1v5h-3v2h-4v2h-5v1H14v-1H9v-2H5v-2H2v-5h1v-4h2z"/>
+  <path fill="#ffce99" d="M5 5h2v2h2v2h2v1H8v2H5zm28 0h-2v2h-2v2h-2v1h3v2h3z"/>
+  <path fill="#e87730" d="M13 8h3v4h-3zm5 0h3v6h-3zm5 0h3v4h-3zM3 17h4v2H3zm28 0h4v2h-4z"/>
+  <path fill="#fff5de" d="M7 22h6v-2h12v2h6v4h-2v2h-5v1H14v-1H9v-2H7z"/>
+  <path fill="#241f1c" d="M10 16h3v5h-3zm15 0h3v5h-3zM17 20h4v2h-1v1h-2v-1h-1zm-2 3h3v2h-3zm5 0h3v2h-3z"/>
+  <path fill="#ff8070" d="M6 21h4v2H6zm22 0h4v2h-4z"/>
 </svg>
