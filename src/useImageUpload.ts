@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
+import { convertImage, type AsciiArt } from './asciiCanvas'
 import { validateImageFiles } from './imageFile'
 
-interface Preview {
+export interface Preview {
   file: File
   url: string
   width: number
   height: number
+  art: AsciiArt
 }
 
 export function useImageUpload() {
@@ -35,6 +37,7 @@ export function useImageUpload() {
     setError('')
     setLoading(true)
     let url: string | undefined
+    let decoded = false
     try {
       const file = await validateImageFiles(files)
       if (signal.aborted) return
@@ -46,13 +49,15 @@ export function useImageUpload() {
       await image.decode()
 
       if (signal.aborted) return
-      setPreview({ file, url, width: image.naturalWidth, height: image.naturalHeight })
+      decoded = true
+      const art = convertImage(image)
+      setPreview({ file, url, width: image.naturalWidth, height: image.naturalHeight, art })
       url = undefined // The preview effect now owns this URL.
     } catch (cause) {
       if (!signal.aborted) {
-        setError(!url && cause instanceof Error
-          ? cause.message
-          : '이미지를 열 수 없어요. 파일이 손상되지 않았는지 확인해 주세요.')
+        if (decoded) setError('이미지를 변환할 수 없어요. 다른 이미지를 선택해 주세요.')
+        else if (!url && cause instanceof Error) setError(cause.message)
+        else setError('이미지를 열 수 없어요. 파일이 손상되지 않았는지 확인해 주세요.')
       }
     } finally {
       if (url) URL.revokeObjectURL(url)

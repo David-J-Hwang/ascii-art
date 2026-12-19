@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type DragEvent } from 'react'
+import { Comparison } from './Comparison'
 import { Header } from './Header'
 import { Icon } from './Icons'
 import { UploadArt } from './UploadArt'
@@ -57,10 +58,10 @@ export default function App() {
     <div className="page" onDragOver={event => event.preventDefault()} onDrop={event => event.preventDefault()}>
       <Header />
       <main className="workspace" onDragOver={onDragOver} onDragLeave={onDragLeave} onDrop={onDrop}>
-        <section className="window" aria-labelledby="window-title">
+        <section className={preview ? 'window has-result' : 'window'} aria-labelledby="window-title">
           <div className="title-bar">
             <span className="window-dots" aria-hidden="true"><i /><i /><i /></span>
-            <h2 id="window-title">{preview ? '원본 미리보기' : '이미지 업로드'}</h2>
+            <h2 id="window-title">{preview ? '변환 결과' : '흑백 아스키 아트 변환기'}</h2>
             <span className="window-lines" aria-hidden="true" />
           </div>
 
@@ -80,16 +81,19 @@ export default function App() {
           <div className="panel" aria-busy={loading}>
             {preview ? (
               <>
-                <div className="image-stage">
-                  <img src={preview.url} alt={preview.file.name} draggable="false" />
-                </div>
+                <Comparison preview={preview} />
+                {preview.art.lines.every(line => !line.trim()) && (
+                  <p className="mt-4 text-sm text-stone-600">
+                    이미지가 투명하거나 흰색에 가까워 결과가 모두 공백으로 표시돼요.
+                  </p>
+                )}
                 <div className="file-bar">
                   <div className="flex min-w-0 items-center gap-3">
                     <Icon name="image" size={24} />
                     <div className="min-w-0">
                       <p className="truncate font-bold" title={preview.file.name}>{preview.file.name}</p>
                       <p className="mt-1 font-mono text-sm text-stone-600">
-                        {preview.width} × {preview.height} px · {fileSize(preview.file.size)}
+                        {preview.file.name.split('.').pop()?.toUpperCase()} · {fileSize(preview.file.size)}
                       </p>
                     </div>
                   </div>
@@ -131,7 +135,7 @@ export default function App() {
           </div>
         </section>
         <p role="status" className={loading ? 'status' : 'sr-only'}>
-          {loading ? '이미지를 불러오는 중…' : !error && preview && `${preview.file.name} 파일을 불러왔어요.`}
+          {loading ? '아스키 아트로 변환하는 중…' : !error && preview && `${preview.file.name} 변환이 완료됐어요.`}
         </p>
         <p className="privacy">
           <Icon name="lock" size={16} />

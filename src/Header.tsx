@@ -36,10 +36,13 @@ export function Header() {
         </div>
         <ol className="my-5 list-decimal space-y-3 pl-5">
           <li>파일 선택 버튼을 누르거나 이미지를 끌어다 놓으세요. PNG, JPG, JPEG, WebP 파일을 한 장씩, 최대 10 MB까지 불러올 수 있어요.</li>
-          <li>미리보기에서 원본 이미지와 크기를 확인하세요.</li>
+          <li>원본과 흑백 아스키 아트를 비교하세요. 각각의 이미지를 누르면 확대되고, 실제 크기와 화면 맞춤을 전환할 수 있어요.</li>
           <li>이미지 변경으로 다른 파일을 열거나 초기화로 처음 화면으로 돌아갈 수 있어요.</li>
         </ol>
-        <p className="text-sm text-stone-600">현재는 원본 미리보기까지 지원해요. 아스키 아트 변환과 저장은 다음 단계에서 추가할 예정이에요.</p>
+        <p className="text-sm text-stone-600">
+          어두운 곳은 촘촘한 문자로, 밝은 곳은 성긴 문자로 표현해요.
+          투명한 부분은 공백으로 남기고, 움직이는 이미지는 첫 장면만 변환해요.
+        </p>
       </dialog>
     </header>
   )
