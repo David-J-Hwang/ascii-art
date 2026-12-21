@@ -52,7 +52,7 @@ export function Result({ preview, loading, children }: ResultProps) {
     <>
       <Comparison key={preview.url} preview={preview} background={background} onReady={setCanvas} />
       {preview.art.lines.every(line => !line.trim()) && (
-        <p className="mt-4 text-sm text-stone-600">
+        <p className="mt-4 text-sm muted">
           이미지가 투명하거나 흰색에 가까워 결과가 모두 공백으로 표시돼요.
         </p>
       )}

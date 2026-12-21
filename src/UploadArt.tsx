@@ -10,7 +10,7 @@ export function UploadArt() {
       fill="#241f1c"
     >
       {/* Shadow and folder back */}
-      <path fill="#ece8de" d="M22 59h63v1h5v2h-5v1H21v-1h-5v-2h6z" />
+      <path fill="var(--folder-shadow)" d="M22 59h63v1h5v2h-5v1H21v-1h-5v-2h6z" />
       <path d="M21 20h2v-2h21v2h3v2h2v1h33v2h2v28H24v-9h-1V33h-1v-7h-1z" />
       <path fill="#71bca6" d="M23 20h20v2h3v2h2v1h34v25H26v-8h-1V31h-1v-6h-1z" />
       <path fill="#aeefd0" d="M23 20h20v2H23z" />

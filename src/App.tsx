@@ -86,7 +86,7 @@ export default function App() {
                     <Icon name="image" size={24} />
                     <div className="min-w-0">
                       <p className="truncate font-bold" title={preview.file.name}>{preview.file.name}</p>
-                      <p className="mt-1 font-mono text-sm text-stone-600">
+                      <p className="mt-1 font-mono text-sm muted">
                         {preview.file.name.split('.').pop()?.toUpperCase()} · {fileSize(preview.file.size)}
                       </p>
                     </div>
