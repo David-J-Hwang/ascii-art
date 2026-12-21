@@ -18,15 +18,31 @@ export function convertImage(image: HTMLImageElement) {
 
 export type AsciiArt = ReturnType<typeof convertImage>
 
-export function drawAscii(canvas: HTMLCanvasElement, art: AsciiArt) {
+// Compare the contrast ratios of black and white against an sRGB background.
+export function textColor(background: string | null) {
+  if (!background) return '#000000'
+  function linear(value: number) {
+    const channel = value / 255
+    return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4
+  }
+  const rgb = parseInt(background.slice(1), 16)
+  const luminance = 0.2126 * linear(rgb >> 16)
+    + 0.7152 * linear((rgb >> 8) & 255)
+    + 0.0722 * linear(rgb & 255)
+  return (luminance + 0.05) / 0.05 >= 1.05 / (luminance + 0.05) ? '#000000' : '#ffffff'
+}
+
+export function drawAscii(canvas: HTMLCanvasElement, art: AsciiArt, background: string | null) {
   const context = canvas.getContext('2d')
-  if (!context) return
+  if (!context) return false
 
   canvas.width = art.outputWidth
   canvas.height = art.outputHeight
-  context.fillStyle = '#fff'
-  context.fillRect(0, 0, canvas.width, canvas.height)
-  context.fillStyle = '#000'
+  if (background) {
+    context.fillStyle = background
+    context.fillRect(0, 0, canvas.width, canvas.height)
+  }
+  context.fillStyle = context.strokeStyle = textColor(background)
   context.font = 'bold 17px "DejaVu Sans Mono", monospace'
   context.textBaseline = 'middle'
   // Keep each column the same width even when the system monospace font changes.
@@ -46,4 +62,5 @@ export function drawAscii(canvas: HTMLCanvasElement, art: AsciiArt) {
       context.strokeText(glyph, column * advance, y)
     }
   })
+  return !context.isContextLost?.()
 }

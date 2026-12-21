@@ -1,16 +1,31 @@
-import { useId, useLayoutEffect, useRef, useState, type DragEvent, type ReactNode } from 'react'
+import { useCallback, useId, useLayoutEffect, useRef, useState, type DragEvent, type ReactNode } from 'react'
 import { drawAscii, type AsciiArt } from './asciiCanvas'
 import { Icon } from './Icons'
 import type { Preview } from './useImageUpload'
 
-function AsciiCanvas({ art }: { art: AsciiArt }) {
-  const canvas = useRef<HTMLCanvasElement>(null)
-  useLayoutEffect(() => {
-    if (canvas.current) drawAscii(canvas.current, art)
-  }, [art])
+interface CanvasProps {
+  background: string | null
+  onReady?: (canvas: HTMLCanvasElement | null) => void
+}
+
+function AsciiCanvas({ art, background, onReady }: CanvasProps & { art: AsciiArt }) {
+  const [failed, setFailed] = useState(false)
+  const paint = useCallback((canvas: HTMLCanvasElement | null) => {
+    if (!canvas) return
+    if (!drawAscii(canvas, art, background)) {
+      setFailed(true)
+      return
+    }
+    onReady?.(canvas)
+    return () => onReady?.(null)
+  }, [art, background, onReady])
+
+  if (failed) {
+    return <span role="alert" className="error">결과를 표시할 수 없어요. 이미지를 다시 불러와 주세요.</span>
+  }
 
   return (
-    <canvas ref={canvas} role="img" aria-label="흑백 아스키 아트">
+    <canvas ref={paint} role="img" aria-label="흑백 아스키 아트" data-transparent={background === null}>
       {art.lines.join('\n')}
     </canvas>
   )
@@ -20,6 +35,7 @@ interface ViewProps {
   title: string
   size: string
   children: ReactNode
+  detail?: ReactNode
 }
 
 function ignoreDrop(event: DragEvent) {
@@ -27,7 +43,7 @@ function ignoreDrop(event: DragEvent) {
   event.stopPropagation()
 }
 
-function View({ title, size, children }: ViewProps) {
+function View({ title, size, children, detail = children }: ViewProps) {
   const sizeId = useId()
   const dialog = useRef<HTMLDialogElement>(null)
   const viewport = useRef<HTMLDivElement>(null)
@@ -82,7 +98,7 @@ function View({ title, size, children }: ViewProps) {
         </div>
         {zoom && (
           <div ref={viewport} className={`detail-image ${zoom}`} tabIndex={zoom === 'actual' ? 0 : undefined}>
-            {children}
+            {detail}
           </div>
         )}
       </dialog>
@@ -90,15 +106,19 @@ function View({ title, size, children }: ViewProps) {
   )
 }
 
-export function Comparison({ preview }: { preview: Preview }) {
+export function Comparison({ preview, background, onReady }: CanvasProps & { preview: Preview }) {
   const { file, url, width, height, art } = preview
   return (
     <div className="comparison">
       <View title="원본 이미지" size={`${width} × ${height} px`}>
         <img src={url} alt={file.name} draggable="false" />
       </View>
-      <View title="아스키 아트" size={`${art.columns}열 × ${art.rows}행`}>
-        <AsciiCanvas art={art} />
+      <View
+        title="아스키 아트"
+        size={`${art.columns}열 × ${art.rows}행`}
+        detail={<AsciiCanvas art={art} background={background} />}
+      >
+        <AsciiCanvas art={art} background={background} onReady={onReady} />
       </View>
     </div>
   )

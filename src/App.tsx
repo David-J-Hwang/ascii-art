@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type DragEvent } from 'react'
-import { Comparison } from './Comparison'
 import { Header } from './Header'
 import { Icon } from './Icons'
+import { Result } from './Result'
 import { UploadArt } from './UploadArt'
 import { ACCEPTED_IMAGES } from './imageFile'
 import { useImageUpload } from './useImageUpload'
@@ -80,13 +80,7 @@ export default function App() {
 
           <div className="panel" aria-busy={loading}>
             {preview ? (
-              <>
-                <Comparison preview={preview} />
-                {preview.art.lines.every(line => !line.trim()) && (
-                  <p className="mt-4 text-sm text-stone-600">
-                    이미지가 투명하거나 흰색에 가까워 결과가 모두 공백으로 표시돼요.
-                  </p>
-                )}
+              <Result preview={preview} loading={loading}>
                 <div className="file-bar">
                   <div className="flex min-w-0 items-center gap-3">
                     <Icon name="image" size={24} />
@@ -101,12 +95,12 @@ export default function App() {
                     <button type="button" className="action" onClick={clear}>
                       <Icon name="reset" size={18} />초기화
                     </button>
-                    <button type="button" ref={selectButton} className="action primary" onClick={openPicker}>
+                    <button type="button" ref={selectButton} className="action" onClick={openPicker}>
                       <Icon name="upload" size={18} />이미지 변경
                     </button>
                   </div>
                 </div>
-              </>
+              </Result>
             ) : (
               <button
                 type="button"
